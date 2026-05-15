@@ -1,0 +1,17 @@
+{
+  "name": "impactverse",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ImpactVerse — 3D Meteoroid Launch & Planet Impact Simulator built with Three.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  }
+}

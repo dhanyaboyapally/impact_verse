@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImpactVerse — Scientific Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Three.js Canvas -->
+  <canvas id="canvas"></canvas>
+
+  <!-- Clean Top Bar -->
+  <header id="top-bar">
+    <div class="brand">ImpactVerse</div>
+    <div class="subtitle">Educational 3D Simulation</div>
+  </header>
+
+  <!-- Left Sidebar Panel -->
+  <aside class="control-panel">
+    
+    <!-- A. Title Section -->
+    <section class="panel-section">
+      <h1 class="panel-title">Asteroid Trajectory Setup</h1>
+      <p class="instruction-text">Select parameters, then click on the planet to set the precise impact location.</p>
+    </section>
+
+    <!-- B. Settings Group -->
+    <section class="panel-section settings-group">
+      
+      <div class="input-row">
+        <label for="materialSelect">Material Composition</label>
+        <select id="materialSelect">
+          <option value="rock" selected>Rock — Stony, Mid-Density</option>
+          <option value="iron">Iron — Metallic, High-Density</option>
+          <option value="ice">Ice — Cometary, Low-Density</option>
+        </select>
+      </div>
+
+      <div class="slider-row">
+        <label>Diameter <span class="val" id="sizeValue">50 m</span></label>
+        <div class="slider-wrapper">
+          <input type="range" id="sizeSlider" min="5" max="500" value="50" step="5">
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <label>Impact Speed <span class="val" id="speedValue">25 km/s</span></label>
+        <div class="slider-wrapper">
+          <input type="range" id="speedSlider" min="5" max="70" value="25" step="1">
+        </div>
+      </div>
+
+      <div class="slider-row">
+        <label>Approach Angle <span class="val" id="angleValue">30&deg;</span></label>
+        <div class="slider-wrapper">
+          <input type="range" id="angleSlider" min="0" max="80" value="30" step="5">
+        </div>
+      </div>
+
+    </section>
+
+    <!-- D. Target Feedback -->
+    <section class="panel-section target-feedback" id="targetFeedback">
+      <div class="status-dot warning" id="statusDot"></div>
+      <div class="status-msg" id="statusMsg">Click on planet to select target</div>
+    </section>
+
+    <!-- C. Action Buttons -->
+    <section class="panel-section action-group">
+      <button class="primary-btn" id="launchBtn" disabled>Launch Meteoroid</button>
+      <button class="secondary-btn" id="resetBtn">Reset Simulation</button>
+      <button class="secondary-btn" id="resetCameraBtn">Recenter Camera</button>
+    </section>
+
+  </aside>
+
+  <!-- Right Sidebar Results Panel -->
+  <aside class="results-panel" id="resultsPanel" style="display: none;">
+    <section class="panel-section results-data">
+      <h2 class="panel-title" style="color:var(--accent-purple);margin-bottom:12px;">Mission Log</h2>
+      <div class="result-stat">Simulated Impacts <span class="stat-val" id="totalImpacts">0</span></div>
+      <div class="result-stat">Cumulative Damage <span class="stat-val" id="totalScore">0 pts</span></div>
+      
+      <div class="impact-report" id="impactReport" style="display: none;">
+        <hr class="divider">
+        <div class="report-title">Latest Impact Report:</div>
+        <div class="report-desc" id="impactDesc"></div>
+      </div>
+    </section>
+  </aside>
+
+  <!-- Flight Status HUD -->
+  <div class="flight-hud" id="flightHud" style="display:none;">Tracking incoming body...</div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
